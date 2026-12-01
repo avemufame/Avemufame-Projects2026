@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { AppShell, Group, Burger, Text, TextInput, NumberInput, Select, Button, UnstyledButton, Menu, ActionIcon, Skeleton } from '@mantine/core';
 import { useLocalStorage } from '@mantine/hooks';
 
-export function Header({ opened, toggle, title, setTitle, isLoading }) {
+export function Header({ opened, toggle, title, setTitle, isLoading, songKey, setSongKey, keyOptions }) {
   
   // State for your Phase 2 Data
 
   const [bpm, setBpm] = useState(120);
   const [timeSig, setTimeSig] = useState('4/4');
-  const [songKey, setSongKey] = useState('E Major');
+
   const [lastTap, setLastTap] = useState(0);
 
   // Tap Tempo Logic
@@ -170,7 +170,7 @@ export function Header({ opened, toggle, title, setTitle, isLoading }) {
                 {/* Key Selector */}
                 <div style={{ padding: '4px 6px' }}>
                   <Text size="xs" fw={700} c="dimmed" mb={2}>Key</Text>
-                  <Select value={songKey} onChange={setSongKey} data={['C Major', 'G Major', 'D Major', 'A Major', 'E Major', 'A Minor', 'E Minor', 'B Minor']} size="xs" allowDeselect={false} />
+                  <Select value={songKey} onChange={setSongKey} data={keyOptions || ['C', 'G', 'D', 'A', 'E', 'F', 'Am', 'Em']} size="xs" allowDeselect={false} />
                 </div>
               </Menu.Dropdown>
             </Menu>
@@ -247,10 +247,7 @@ export function Header({ opened, toggle, title, setTitle, isLoading }) {
           <Select
             value={songKey}
             onChange={setSongKey}
-            data={[
-              'C Major', 'G Major', 'D Major', 'A Major', 'E Major',
-              'A Minor', 'E Minor', 'B Minor', 'F# Minor', 'C# Minor'
-            ]}
+            data={keyOptions || ['C', 'G', 'D', 'A', 'E', 'F', 'Am', 'Em']}
             variant="unstyled"
             allowDeselect={false}
             searchable
